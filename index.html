@@ -4,139 +4,173 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US30 Trading</title>
+<title>US30</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090b10;color:#eee;font-family:Tahoma,Arial,sans-serif}
-header{padding:18px;background:#11141c;border-bottom:1px solid #292b32;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:23px;font-weight:bold;color:#d9ad54;letter-spacing:2px}
-.balance{font-size:12px;color:#aaa}
-.balance b{display:block;color:#e5bd69;font-size:16px;margin-top:5px}
-main{padding:15px;max-width:600px;margin:auto;padding-bottom:90px}
-h3{font-size:15px;color:#d9ad54;margin:22px 0 12px}
-.card{background:#141822;border:1px solid #292e3a;border-radius:14px;padding:17px;margin-bottom:13px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
-.muted{color:#8e96a5;font-size:12px}
-.big{font-size:25px;font-weight:bold;color:#e4bb68}
-.tabs{display:flex;gap:8px;overflow:auto;margin:15px 0}
-.tab{background:#171c27;border:1px solid #343947;border-radius:9px;padding:11px 13px;color:#aaa;white-space:nowrap;font-size:12px}
-.tab.active{background:#d6aa52;color:#111;border-color:#d6aa52;font-weight:bold}
-button{border:0;border-radius:9px;padding:12px;background:#d6aa52;color:#111;font-weight:bold;font-family:inherit}
-button:active{opacity:.7}
-.strategy{cursor:pointer;border:1px solid #343947}
-.strategy.selected{border-color:#d6aa52;background:#211e18}
-.tag{font-size:11px;color:#d6aa52}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:#10141d;border-radius:10px;padding:13px}
-.stat strong{display:block;margin-top:8px;font-size:19px}
-.full{width:100%;margin-top:13px}
-input{width:100%;background:#0b0e15;border:1px solid #343947;color:white;padding:13px;border-radius:9px;margin-top:8px;font-family:inherit}
-nav{position:fixed;bottom:0;left:0;right:0;background:#11141c;border-top:1px solid #292e3a;display:flex;justify-content:space-around;padding:12px 3px;z-index:5}
-nav button{background:transparent;color:#9da4b1;font-size:11px;padding:8px 5px}
-nav button.active{color:#e4bb68}
-.page{display:none}.page.active{display:block}
-.signal{border-right:3px solid #d6aa52}
-footer{text-align:center;color:#646b78;font-size:10px;padding:20px}
+body{margin:0;background:#07080e;color:#f5f5f7;font-family:Tahoma,Arial,sans-serif}
+header{height:110px;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #20212b}
+.left{display:flex;gap:14px;align-items:center}
+.avatar{width:53px;height:53px;border-radius:50%;border:3px solid #46b9ee;display:grid;place-items:center;font-size:23px}
+.hicon{width:52px;height:52px;border-radius:14px;background:#151620;border:1px solid #30313d;display:grid;place-items:center;font-size:24px}
+.money{font-size:23px;font-weight:bold;color:white}
+.coin{color:#38b6ed;margin-left:8px}
+.tabs{display:flex;margin:0 4%;margin-top:0;background:#15151f;border:1px solid #292a35;border-radius:23px;padding:8px;overflow:auto;white-space:nowrap}
+.tab{padding:18px 20px;color:#a6a8b2;font-size:15px;border-radius:14px;cursor:pointer}
+.tab.active{background:#24232e;color:white;border:1px solid #343541;font-weight:bold}
+main{max-width:700px;margin:58px auto 110px;padding:0 18px}
+.bot{background:#0d0d17;border:1px solid #292a36;border-radius:45px;padding:27px 22px 35px;box-shadow:0 0 25px #0005}
+.bothead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.botname{font-size:23px;font-weight:bold}
+.risk{font-size:14px;color:#9da1ad;margin-top:12px}
+.status{background:#092033;color:#32a9e7;border:1px solid #15394f;padding:12px 15px;border-radius:15px;font-size:14px}
+.gauges{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:58px -10px 38px}
+.gauge{position:relative;text-align:center}
+.gauge svg{width:100%;height:auto;overflow:visible}
+.gauge circle{fill:none;stroke-width:9;stroke-linecap:round;transform:rotate(145deg);transform-origin:50% 50%}
+.track{stroke:#303746;stroke-dasharray:125 210}
+.progress{stroke:#398aff;stroke-dasharray:70 210;filter:drop-shadow(0 0 5px #398aff)}
+.green{stroke:#31ed55;stroke-dasharray:88 210;filter:drop-shadow(0 0 5px #31ed55)}
+.red{stroke:#ff4557;stroke-dasharray:22 210}
+.gaugeText{position:absolute;top:44%;left:0;right:0;transform:translateY(-50%);font-size:12px;color:#a9abb5}
+.gaugeText b{display:block;color:white;font-size:18px;margin-top:8px}
+.timer{display:flex;justify-content:center;align-items:center;gap:12px;margin:20px 0 28px;direction:ltr}
+.digit{border:1px solid #292a36;border-radius:13px;width:62px;height:76px;display:grid;place-items:center;font-size:37px;background:#0b0b14}
+.colon{font-size:32px;color:#bbb}
+.bar{height:6px;border-radius:8px;background:#303746;margin:20px 5px 30px;overflow:hidden}
+.bar span{display:block;width:40%;height:100%;background:#39b6ee;box-shadow:0 0 7px #39b6ee}
+.muted{color:#9ba0ac}
+.results{display:flex;gap:8px;overflow:auto;margin:15px 0 28px}
+.result{padding:10px 13px;border-radius:11px;font-size:13px;background:#151923;border:1px solid #292e3a}
+.tp{color:#35e87b;background:#102019}
+.sl{color:#ff5265;background:#21141a}
+.blue{color:#32b9ff;background:#0b1c2a}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{border:1px solid #292a36;border-radius:20px;padding:23px 10px;text-align:center}
+.stat .label{font-size:17px;color:#a6a8b2}
+.stat strong{display:block;font-size:24px;margin-top:12px}
+.section{display:none}
+.section.active{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;height:91px;background:#171820f5;border:1px solid #33343f;border-radius:20px 20px 0 0;display:flex;justify-content:space-around;align-items:center;z-index:5}
+nav button{background:none;border:0;color:#969aa7;font-family:inherit;font-size:12px;display:flex;flex-direction:column;align-items:center;gap:8px}
+nav button span{font-size:24px}
+nav button.active{color:white;font-weight:bold}
+.smalltitle{font-size:17px;margin:0 0 12px}
+.panel{background:#11121c;border:1px solid #292a36;padding:20px;border-radius:20px;margin-top:18px}
+@media(max-width:390px){.botname{font-size:19px}.status{font-size:12px;padding:10px}.digit{width:53px;height:67px}.gaugeText{font-size:10px}.gaugeText b{font-size:15px}.tab{padding:15px 12px}}
 </style>
 </head>
 <body>
 <header>
- <div>
-  <div class="logo">US30</div>
-  <div class="muted">TRADING PLATFORM</div>
+ <div class="left">
+  <div class="avatar">U</div>
+  <div class="hicon">♧</div>
+  <div class="hicon">◎</div>
  </div>
- <div class="balance">موجودی حساب<b id="balance">0.00 USDT</b></div>
+ <div class="money"><span class="coin">⬡</span> 0.00 USDT</div>
 </header>
+
+<div class="tabs">
+ <div class="tab active" onclick="tab('traders',this)">لیست معامله‌گران</div>
+ <div class="tab" onclick="tab('signals',this)">تاریخچه سیگنال</div>
+ <div class="tab" onclick="tab('auto',this)">تاریخچه اتو</div>
+</div>
+
 <main>
-<section class="page active" id="home">
- <div class="tabs">
-  <button class="tab active" onclick="showPage('home',this)">داشبورد</button>
-  <button class="tab" onclick="showPage('strategies',this)">استراتژی‌ها</button>
-  <button class="tab" onclick="showPage('history',this)">تاریخچه سیگنال</button>
- </div>
- <div class="card">
-  <div class="row"><span class="muted">وضعیت پلتفرم</span><span class="tag">● نسخه آزمایشی</span></div>
-  <h2>به US30 خوش آمدید</h2>
-  <p class="muted">مدیریت استراتژی‌ها و مشاهده عملکرد معاملاتی</p>
- </div>
- <h3>آمار حساب</h3>
- <div class="grid">
-  <div class="stat"><span class="muted">موجودی آزمایشی</span><strong>0.00</strong></div>
-  <div class="stat"><span class="muted">معاملات امروز</span><strong>0</strong></div>
-  <div class="stat"><span class="muted">معاملات موفق</span><strong>0</strong></div>
-  <div class="stat"><span class="muted">معاملات ناموفق</span><strong>0</strong></div>
- </div>
- <h3>استراتژی انتخاب‌شده</h3>
- <div class="card">
-  <div class="row"><b id="chosen">هنوز انتخاب نشده</b><span class="tag">US30</span></div>
-  <p class="muted">برای مشاهده جزئیات، استراتژی موردنظر خود را انتخاب کنید.</p>
-  <button class="full" onclick="showPage('strategies')">انتخاب استراتژی</button>
- </div>
- <div class="card signal">
-  <b>آخرین وضعیت سیگنال</b>
-  <p class="muted">هنوز سیگنالی ثبت نشده است.</p>
+<section class="section active" id="traders">
+ <div class="bot">
+  <div class="bothead">
+   <div class="status">● نسخه آزمایشی</div>
+   <div>
+    <div class="botname">US30 - G6</div>
+    <div class="risk">Low Risk - Gold</div>
+   </div>
+  </div>
+
+  <div class="gauges">
+   <div class="gauge">
+    <svg viewBox="0 0 100 100">
+     <circle class="track" cx="50" cy="50" r="36"/>
+     <circle class="progress" cx="50" cy="50" r="36"/>
+    </svg>
+    <div class="gaugeText">نرخ برد<b>—</b></div>
+   </div>
+   <div class="gauge">
+    <svg viewBox="0 0 100 100">
+     <circle class="track" cx="50" cy="50" r="36"/>
+     <circle class="green" cx="50" cy="50" r="36"/>
+    </svg>
+    <div class="gaugeText">سود هدف<b>—</b></div>
+   </div>
+   <div class="gauge">
+    <svg viewBox="0 0 100 100">
+     <circle class="track" cx="50" cy="50" r="36"/>
+     <circle class="red" cx="50" cy="50" r="36"/>
+    </svg>
+    <div class="gaugeText">پوشش زیان<b>—</b></div>
+   </div>
+  </div>
+
+  <div class="timer">
+   <div class="digit">0</div><div class="digit">0</div>
+   <div class="colon">:</div>
+   <div class="digit">0</div><div class="digit">0</div>
+  </div>
+  <div class="bar"><span></span></div>
+
+  <div class="muted" style="text-align:right">آخرین نتایج</div>
+  <div class="results">
+   <div class="result blue">آزمایشی</div>
+   <div class="result sl">SL</div>
+   <div class="result tp">TP</div>
+   <div class="result tp">TP</div>
+   <div class="result sl">SL</div>
+   <div class="result sl">SL</div>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><div class="label">تعداد</div><strong>0</strong></div>
+   <div class="stat"><div class="label">مبلغ کل</div><strong>0.00 <small>USDT</small></strong></div>
+  </div>
+
+  <div class="panel">
+   <div class="muted">مبالغ سرمایه‌گذاری</div>
+   <p>اطلاعات پس از اتصال حساب نمایش داده می‌شود.</p>
+  </div>
  </div>
 </section>
 
-<section class="page" id="strategies">
- <h3>انتخاب استراتژی معاملاتی</h3>
- <p class="muted">یک استراتژی را برای مشاهده تنظیمات انتخاب کنید.</p>
- <div class="card strategy" onclick="choose('محافظه‌کارانه',this)">
-  <div class="row"><b>استراتژی محافظه‌کارانه</b><span class="tag">01</span></div>
-  <p class="muted">مناسب برای بررسی محتاطانه معاملات</p>
- </div>
- <div class="card strategy" onclick="choose('متعادل',this)">
-  <div class="row"><b>استراتژی متعادل</b><span class="tag">02</span></div>
-  <p class="muted">ترکیب ریسک و بازده در شبیه‌سازی</p>
- </div>
- <div class="card strategy" onclick="choose('پرریسک',this)">
-  <div class="row"><b>استراتژی پرریسک</b><span class="tag">03</span></div>
-  <p class="muted">برای بررسی سناریوهای پرنوسان</p>
- </div>
- <div class="card">
-  <div class="muted">استراتژی انتخاب‌شده</div>
-  <div class="big" id="selected">انتخاب نشده</div>
-  <button class="full" onclick="showPage('home')">بازگشت به داشبورد</button>
+<section class="section" id="signals">
+ <div class="panel">
+  <h3 class="smalltitle">تاریخچه سیگنال</h3>
+  <p class="muted">هنوز سیگنال ثبت نشده است.</p>
  </div>
 </section>
 
-<section class="page" id="history">
- <h3>تاریخچه سیگنال‌ها</h3>
- <div class="card">
-  <div class="muted">سوابق معاملاتی</div>
-  <p>هنوز سابقه‌ای ثبت نشده است.</p>
- </div>
- <p class="muted">نتایج آزمایشی تا زمان اتصال منبع مستقل داده بازار، صرفاً نمایشی هستند.</p>
-</section>
-
-<section class="page" id="account">
- <h3>حساب کاربری</h3>
- <div class="card">
-  <div class="muted">حساب آزمایشی US30</div>
-  <div class="big">0.00 USDT</div>
-  <p class="muted">این نسخه هنوز به کیف پول واقعی متصل نیست.</p>
+<section class="section" id="auto">
+ <div class="panel">
+  <h3 class="smalltitle">تاریخچه اتو</h3>
+  <p class="muted">هنوز سابقه‌ای ثبت نشده است.</p>
  </div>
 </section>
 </main>
+
 <nav>
- <button class="active" onclick="showPage('home',this)">خانه</button>
- <button onclick="showPage('strategies',this)">استراتژی‌ها</button>
- <button onclick="showPage('history',this)">تاریخچه</button>
- <button onclick="showPage('account',this)">حساب من</button>
+ <button onclick="menu(this)"><span>☰</span>بیشتر</button>
+ <button onclick="menu(this)"><span>♙</span>دعوت</button>
+ <button class="active" onclick="menu(this)"><span>▥</span>ربات‌های معاملاتی</button>
+ <button onclick="menu(this)"><span>⇄</span>برداشت</button>
+ <button onclick="menu(this)"><span>▣</span>واریز</button>
 </nav>
-<footer>US30 © 2026 | Demo Interface</footer>
 <script>
-function showPage(id,btn){
- document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+function tab(id,el){
+ document.querySelectorAll('.section').forEach(x=>x.classList.remove('active'));
  document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn && btn.parentElement===document.querySelector('nav')) btn.classList.add('active');
+ document.querySelectorAll('.tabs .tab').forEach(x=>x.classList.remove('active'));
+ el.classList.add('active');
 }
-function choose(name,el){
- document.querySelectorAll('.strategy').forEach(s=>s.classList.remove('selected'));
- el.classList.add('selected');
- document.getElementById('chosen').textContent=name;
- document.getElementById('selected').textContent=name;
+function menu(el){
+ document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+ el.classList.add('active');
 }
 </script>
 </body>
