@@ -1,152 +1,17 @@
-
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>US30 Trading</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#090909;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#151515;border-bottom:1px solid #c9a13b}
-h1{color:#d8b34e;margin:0}
-main{padding:18px;max-width:600px;margin:auto}
-.card{background:#181818;border:1px solid #333;border-radius:14px;padding:18px;margin:15px 0}
-input{width:100%;padding:14px;margin:8px 0;background:#101010;color:white;border:1px solid #555;border-radius:8px}
-button{background:#d8b34e;color:#111;border:0;border-radius:9px;padding:13px;width:100%;font-weight:bold;margin:6px 0}
-.secondary{background:#333;color:white}
-.price{font-size:27px;color:#e5bd55}
-small{color:#aaa}
-.hidden{display:none}
-.message{color:#e5bd55;line-height:1.8}
-</style>
-</head>
-<body>
-<header>
-<h1>US30</h1>
-<small>پلتفرم معاملاتی آزمایشی</small>
-</header>
-
-<main>
-<section id="auth" class="card">
-<h3>ورود یا ثبت‌نام</h3>
-<input id="email" type="email" placeholder="ایمیل">
-<input id="password" type="password" placeholder="رمز عبور (حداقل ۶ کاراکتر)">
-<button id="signup">ایجاد حساب</button>
-<button id="login" class="secondary">ورود به حساب</button>
-<p id="authMessage" class="message"></p>
-</section>
-
-<section id="account" class="hidden">
-<div class="card">
-<h3>حساب کاربری</h3>
-<p id="userEmail"></p>
-<button id="logout" class="secondary">خروج از حساب</button>
-</div>
-
-<div class="card">
-<h3>موجودی آزمایشی من</h3>
-<div id="balance" class="price">در حال دریافت...</div>
-<small>اعتبار نمایشی؛ قابل برداشت نیست.</small>
-</div>
-
-<div class="card">
-<h3>بازارها</h3>
-<p>GOLD / XAUUSD</p>
-<p>SILVER / XAGUSD</p>
-<p>BITCOIN / BTCUSD</p>
-</div>
-
-<div class="card">
-<h3>معاملات آزمایشی</h3>
-<p class="message">بخش معاملات هنوز در حال ساخت است.</p>
-</div>
-</section>
-</main>
-
+<!doctype html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>US30</title><style>
+:root{--bg:#090b10;--p:#151b25;--line:#30394a;--gold:#d8b45a;--muted:#9aa6b8;--green:#43c994}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f5f6f8;font-family:Tahoma,Arial}header{padding:18px;background:#10151d;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.logo{font-size:25px;color:var(--gold);font-weight:bold}.tag{font-size:10px;color:#f1d58f;border:1px solid #69552a;padding:7px;border-radius:20px}main{max-width:900px;margin:auto;padding:16px 12px 90px}.card{background:var(--p);border:1px solid var(--line);border-radius:15px;padding:15px;margin:12px 0}.balance{background:linear-gradient(120deg,#302719,#171b22);border-color:#5a4928}.muted{color:var(--muted);font-size:11px}.amount{font-size:30px;font-weight:bold;margin:10px 0;direction:ltr;text-align:right}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.stat{background:#10151d;border:1px solid var(--line);padding:12px;border-radius:12px}.stat b{display:block;font-size:19px;margin-top:8px}h2{font-size:15px}button{background:var(--gold);color:#17130a;border:0;border-radius:9px;padding:10px;font-weight:bold}input,select{width:100%;padding:11px;margin:7px 0 12px;background:#0b1017;color:white;border:1px solid var(--line);border-radius:9px}.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}.nav{position:fixed;bottom:0;left:0;right:0;background:#10151df5;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 2px}.nav button{background:none;color:#aab3c1;font-size:10px;padding:8px}.nav button.on{color:var(--gold)}.page{display:none}.page.on{display:block}.notice{font-size:10px;line-height:1.9;color:#bbc4d1;background:#1a202b;border-radius:10px;padding:11px;margin-top:12px}@media(max-width:500px){.grid{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:span 2}}
+</style></head><body><header><div><div class="logo">US30</div><div class="muted">SMART TRADING PLATFORM</div></div><span class="tag">DEMO / PREVIEW</span></header><main>
+<section id="home" class="page on"><h2>داشبورد معاملاتی</h2><div class="card balance"><span class="muted">موجودی آزمایشی</span><div class="amount" id="bal">1,000.00</div><span class="muted">DEMO US · فاقد ارزش نقدی</span></div><div class="grid"><div class="stat"><span class="muted">سیگنال‌ها</span><b id="sc">0</b></div><div class="stat"><span class="muted">معاملات باز</span><b id="ac">0</b></div><div class="stat"><span class="muted">تاریخچه</span><b id="hc">0</b></div></div><div class="card"><h2>بازارهای منتخب</h2><div class="row">طلا · XAUUSD <span class="tag">DEMO</span></div><div class="row">نقره · XAGUSD <span class="tag">DEMO</span></div><div class="row">بیت‌کوین · BTCUSD <span class="tag">DEMO</span></div></div><div class="notice">این نسخه پیش‌نمایش است و هنوز به قیمت زنده، بروکر یا درگاه پرداخت وصل نیست. هیچ پول واقعی دریافت یا معامله نمی‌شود.</div></section>
+<section id="signals" class="page"><h2>پنل انتشار سیگنال</h2><div class="card"><label>بازار</label><select id="asset"><option>XAUUSD</option><option>XAGUSD</option><option>BTCUSD</option></select><label>جهت</label><select id="side"><option value="BUY">خرید BUY</option><option value="SELL">فروش SELL</option></select><label>قیمت ورود مرجع (دمو)</label><input id="entry" type="number" step="any" placeholder="قیمت ورود"><label>حد سود</label><input id="tp" type="number" step="any" placeholder="اختیاری"><label>حد ضرر</label><input id="sl" type="number" step="any" placeholder="اختیاری"><button onclick="publish()">انتشار سیگنال دمو</button></div><div class="card"><h2>سیگنال‌ها</h2><div id="signals" class="muted">هنوز سیگنالی نیست.</div></div></section>
+<section id="trades" class="page"><h2>معاملات باز</h2><div class="card" id="active" class="muted">هنوز معامله‌ای نیست.</div></section>
+<section id="history" class="page"><h2>تاریخچه معاملات</h2><div class="card" id="history" class="muted">هنوز سابقه‌ای نیست.</div></section>
+<section id="admin" class="page"><h2>مدیریت شخصی</h2><div class="card"><label>افزایش موجودی دمو</label><input id="credit" type="number" value="500"><button onclick="credit()">افزایش اعتبار آزمایشی</button><div class="notice">این اعتبار صرفاً نمایشی است و به معنی دریافت وجه واقعی نیست.</div></div></section></main>
+<nav class="nav"><button class="on" onclick="show('home',this)">خانه</button><button onclick="show('signals',this)">سیگنال‌ها</button><button onclick="show('trades',this)">معاملات</button><button onclick="show('history',this)">تاریخچه</button><button onclick="show('admin',this)">مدیریت</button></nav>
 <script>
-const SUPABASE_URL = "https://zcfzzlilsrxtinlzueiw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_QmyA4RPcAS_5qHpq92bG1g_bplrCwUD";
-
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
-const authBox = document.getElementById("auth");
-const accountBox = document.getElementById("account");
-const authMessage = document.getElementById("authMessage");
-
-async function showAccount(user) {
-  authBox.classList.add("hidden");
-  accountBox.classList.remove("hidden");
-  document.getElementById("userEmail").textContent = user.email || "";
-
-  const {data, error} = await db
-    .from("demo_wallets")
-    .select("balance")
-    .eq("user_id", user.id)
-    .single();
-
-  document.getElementById("balance").textContent =
-    error ? "خطا در دریافت موجودی" : Number(data.balance).toLocaleString("en-US") + " US";
-}
-
-document.getElementById("signup").onclick = async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || password.length < 6) {
-    authMessage.textContent = "ایمیل معتبر و رمز حداقل ۶ کاراکتری وارد کن.";
-    return;
-  }
-
-  authMessage.textContent = "در حال ساخت حساب...";
-  const {data, error} = await db.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: window.location.origin + window.location.pathname
-    }
-  });
-
-  if (error) {
-    authMessage.textContent = error.message;
-  } else if (data.session) {
-    authMessage.textContent = "حساب ساخته شد.";
-    await showAccount(data.user);
-  } else {
-    authMessage.textContent = "حساب ساخته شد. ایمیلت را برای تأیید بررسی کن، سپس وارد شو.";
-  }
-};
-
-document.getElementById("login").onclick = async () => {
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  authMessage.textContent = "در حال ورود...";
-  const {data, error} = await db.auth.signInWithPassword({email, password});
-
-  if (error) {
-    authMessage.textContent = error.message;
-  } else {
-    await showAccount(data.user);
-  }
-};
-
-document.getElementById("logout").onclick = async () => {
-  await db.auth.signOut();
-  accountBox.classList.add("hidden");
-  authBox.classList.remove("hidden");
-  authMessage.textContent = "از حساب خارج شدی.";
-};
-
-db.auth.onAuthStateChange((event, session) => {
-  if (session?.user) showAccount(session.user);
-  else {
-    accountBox.classList.add("hidden");
-    authBox.classList.remove("hidden");
-  }
-});
-
-</script>
-</body>
-</html>
+const K='us30_preview';let d=JSON.parse(localStorage.getItem(K)||'null')||{bal:1000,s:[],a:[],h:[]};function save(){localStorage.setItem(K,JSON.stringify(d));draw()}function show(id,b){document.querySelectorAll('.page').forEach(x=>x.classList.remove('on'));document.getElementById(id).classList.add('on');document.querySelectorAll('.nav button').forEach(x=>x.classList.remove('on'));b.classList.add('on')}
+function publish(){let e=+document.getElementById('entry').value;if(!(e>0)){alert('قیمت ورود معتبر وارد کن');return}d.s.unshift({id:Date.now(),asset:asset.value,side:side.value,e,tp:tp.value,sl:sl.value});save();alert('سیگنال دمو منتشر شد')}
+function activate(id){let s=d.s.find(x=>x.id===id),v=+prompt('مبلغ از موجودی دمو','10');if(!s||!(v>0)||v>d.bal){alert('مبلغ نامعتبر یا موجودی ناکافی');return}d.bal-=v;d.a.unshift({...s,tid:Date.now(),v});save()}
+function closeTrade(id){let t=d.a.find(x=>x.tid===id),x=+prompt('قیمت خروج آزمایشی را وارد کن');if(!t||!(x>0)){alert('قیمت نامعتبر');return}let pnl=(x-t.e)*(t.side==='BUY'?1:-1)/t.e*t.v,back=Math.max(0,t.v+pnl);d.bal+=back;d.a=d.a.filter(z=>z.tid!==id);d.h.unshift({...t,x,pnl});save()}
+function credit(){let v=+document.getElementById('credit').value;if(!(v>0))return;d.bal+=v;save()}
+function draw(){bal.textContent=d.bal.toFixed(2);sc.textContent=d.s.length;ac.textContent=d.a.length;hc.textContent=d.h.length;signals.innerHTML=d.s.length?d.s.map(s=>`<div class="row"><span>${s.asset} ${s.side} · ورود ${s.e}</span><button onclick="activate(${s.id})">فعال‌سازی دمو</button></div>`).join(''):'هنوز سیگنالی نیست.';active.innerHTML=d.a.length?d.a.map(t=>`<div class="row"><span>${t.asset} ${t.side} · تخصیص ${t.v}</span><button onclick="closeTrade(${t.tid})">ثبت خروج دمو</button></div>`).join(''):'هنوز معامله‌ای نیست.';history.innerHTML=d.h.length?d.h.map(t=>`<div class="row">${t.asset} · خروج ${t.x} · سود/ضرر: ${t.pnl.toFixed(2)} DEMO US</div>`).join(''):'هنوز سابقه‌ای نیست.'}draw();
+</script></body></html>
