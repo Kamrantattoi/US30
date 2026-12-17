@@ -1,0 +1,324 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080d19">
+<title>SMART AI TRADING</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080d19;color:#edf2ff;font-family:Tahoma,Arial,sans-serif}
+header{padding:18px;background:#101a2d;border-bottom:1px solid #26344d;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:19px;font-weight:bold;color:#35d6a0}
+small,.muted{color:#91a2bd}
+main{max-width:1050px;margin:auto;padding:16px}
+.card{background:#111c30;border:1px solid #263750;border-radius:15px;padding:17px;margin-bottom:15px}
+h2{font-size:17px;margin:0 0 15px}
+h3{font-size:14px;color:#aabbd4}
+.balance{font-size:29px;font-weight:bold;color:#35d6a0;margin:10px 0}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+button,input,select{font:inherit;border-radius:9px;padding:12px;border:1px solid #344661;background:#0b1425;color:white;width:100%;margin:5px 0}
+button{background:#176eaa;border:0;font-weight:bold;cursor:pointer}
+button.green{background:#087e61}
+button.red{background:#a83d50}
+button.gray{background:#293951}
+button:disabled{opacity:.5}
+nav{display:flex;gap:7px;flex-wrap:wrap;margin:15px 0}
+nav button{width:auto;flex:1;min-width:100px}
+.tab{display:none}
+.tab.active{display:block}
+.stat{background:#0b1425;padding:13px;border-radius:10px}
+.stat b{display:block;font-size:19px;margin-top:8px}
+.timer{font-size:38px;text-align:center;color:#ffc45b;font-weight:bold}
+.price{text-align:center;font-size:27px;margin:15px}
+.notice{background:#392c17;color:#ffd88b;padding:12px;border-radius:9px;font-size:12px;line-height:2;margin-bottom:15px}
+.row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item{border-bottom:1px solid #293750;padding:12px 0;font-size:13px}
+.badge{background:#263b57;padding:5px 9px;border-radius:20px;font-size:11px}
+label{font-size:12px;color:#aabbd4}
+table{width:100%;font-size:12px;border-collapse:collapse}
+td,th{padding:9px;border-bottom:1px solid #293750;text-align:right}
+footer{text-align:center;color:#71829d;font-size:11px;padding:20px}
+</style>
+</head>
+<body>
+
+<header>
+ <div>
+  <div class="logo">SMART AI TRADING</div>
+  <small>Trading Platform</small>
+ </div>
+ <span class="badge">DEMO VERSION</span>
+</header>
+
+<main>
+<div class="notice">
+این نسخه صرفاً شبیه‌ساز آزمایشی است. موجودی، واریز، برداشت و نتایج معاملات واقعی نیستند. هیچ پرداخت واقعی یا اتصال به کیف پول در این نسخه انجام نمی‌شود.
+</div>
+
+<nav>
+ <button onclick="showTab('home')">داشبورد</button>
+ <button onclick="showTab('trade')">معاملات</button>
+ <button onclick="showTab('wallet')">کیف پول</button>
+ <button onclick="showTab('history')">سوابق</button>
+ <button onclick="showTab('admin')">مدیریت</button>
+</nav>
+
+<section id="home" class="tab active">
+ <div class="card">
+  <h2>خوش آمدید</h2>
+  <small>موجودی حساب آزمایشی شما</small>
+  <div class="balance"><span id="balance">1000</span> US30</div>
+  <div class="grid">
+   <div class="stat"><small>کل معاملات</small><b id="total">0</b></div>
+   <div class="stat"><small>معاملات موفق</small><b id="wins">0</b></div>
+   <div class="stat"><small>نرخ موفقیت واقعی دمو</small><b id="winrate">0%</b></div>
+   <div class="stat"><small>نرخ سود برد</small><b id="payoutView">70%</b></div>
+  </div>
+ </div>
+ <div class="card">
+  <h2>وضعیت سیستم</h2>
+  <div class="row"><span>نماد معاملاتی</span><b>US30</b></div>
+  <div class="item row"><span>مدت معامله</span><b>60 ثانیه</b></div>
+  <div class="item row"><span>نوع حساب</span><b>آزمایشی</b></div>
+ </div>
+</section>
+
+<section id="trade" class="tab">
+ <div class="card">
+  <h2>معاملات یک دقیقه‌ای</h2>
+  <div class="row"><span>دارایی</span><b>US30</b></div>
+  <div class="price" id="price">45,000.00</div>
+  <div class="row">
+   <small>نرخ سود برد: <b id="payoutTrade">70%</b></small>
+   <small>بازگشت در باخت: <b id="refundTrade">10%</b></small>
+  </div>
+  <label>مبلغ ورود (US30)</label>
+  <input id="stake" type="number" min="1" placeholder="مثلاً 10">
+  <div class="grid">
+   <button class="green" onclick="startTrade('BUY')">خرید (BUY)</button>
+   <button class="red" onclick="startTrade('SELL')">فروش (SELL)</button>
+  </div>
+  <div class="timer" id="timer">01:00</div>
+  <div id="tradeMessage" class="muted" style="text-align:center">برای شروع یک معامله انتخاب کنید.</div>
+ </div>
+ <div class="notice">نتایج این بخش با قیمت شبیه‌سازی‌شده و تصادفی ساخته می‌شوند و هیچ ارتباطی با بازار واقعی یا وین‌ریت تضمینی ندارند.</div>
+</section>
+
+<section id="wallet" class="tab">
+ <div class="card">
+  <h2>کیف پول آزمایشی</h2>
+  <div class="balance"><span id="walletBalance">1000</span> US30</div>
+  <h3>ثبت درخواست شارژ</h3>
+  <label>مبلغ تتر ارسالی (آزمایشی)</label>
+  <input id="depositAmount" type="number" placeholder="مبلغ USDT">
+  <input id="txid" placeholder="شناسه تراکنش فرضی">
+  <button class="green" onclick="deposit()">ثبت درخواست شارژ</button>
+  <h3>ثبت درخواست برداشت</h3>
+  <input id="withdrawAmount" type="number" placeholder="مبلغ US30">
+  <input id="walletAddress" placeholder="آدرس کیف پول آزمایشی">
+  <button class="red" onclick="withdraw()">ثبت درخواست برداشت</button>
+  <p class="muted">نرخ تبدیل آزمایشی: هر ۱ دلار = ۱ US30</p>
+ </div>
+</section>
+
+<section id="history" class="tab">
+ <div class="card">
+  <h2>تاریخچه معاملات</h2>
+  <div id="tradeHistory">هنوز معامله‌ای ثبت نشده است.</div>
+ </div>
+ <div class="card">
+  <h2>درخواست‌های مالی</h2>
+  <div id="financeHistory">درخواستی وجود ندارد.</div>
+ </div>
+</section>
+
+<section id="admin" class="tab">
+ <div class="card">
+  <h2>پنل مدیریت</h2>
+  <div class="notice">این پنل در نسخه نمایشی قفل امنیتی واقعی ندارد. در نسخه نهایی باید دسترسی مدیر فقط از طریق سرور و احراز هویت امن کنترل شود.</div>
+  <h3>تنظیمات معاملات</h3>
+  <label>درصد سود در صورت برد</label>
+  <input id="adminPayout" type="number" min="0" max="100" value="70">
+  <label>درصد بازگشت در صورت باخت</label>
+  <input id="adminRefund" type="number" min="0" max="100" value="10">
+  <button onclick="saveSettings()">ذخیره تنظیمات</button>
+  <h3>مدیریت درخواست‌های مالی</h3>
+  <div id="adminRequests">درخواستی وجود ندارد.</div>
+  <h3>آمار کلی</h3>
+  <div class="grid">
+   <div class="stat">موجودی کاربران<b id="adminBalance">1000</b></div>
+   <div class="stat">تعداد معاملات<b id="adminTrades">0</b></div>
+  </div>
+  <button class="gray" onclick="resetDemo()">بازنشانی اطلاعات آزمایشی</button>
+ </div>
+</section>
+<footer>SMART AI TRADING © 2026 | DEMO ONLY</footer>
+</main>
+
+<script>
+const defaults={
+ balance:1000,payout:70,refund:10,
+ trades:[],requests:[],price:45000
+};
+let data;
+try{
+ data=JSON.parse(localStorage.getItem('smartDemo'))||structuredClone(defaults);
+}catch(e){data=structuredClone(defaults)}
+
+let active=false;
+let remaining=60;
+let timerInterval=null;
+let startPrice=0;
+let direction='';
+let amount=0;
+
+function save(){
+ localStorage.setItem('smartDemo',JSON.stringify(data));
+ render();
+}
+function showTab(id){
+ document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ render();
+}
+function money(n){return Number(n).toLocaleString('en-US',{maximumFractionDigits:2})}
+function render(){
+ document.getElementById('balance').textContent=money(data.balance);
+ document.getElementById('walletBalance').textContent=money(data.balance);
+ document.getElementById('total').textContent=data.trades.length;
+ const wins=data.trades.filter(x=>x.result==='WIN').length;
+ document.getElementById('wins').textContent=wins;
+ document.getElementById('winrate').textContent=
+ data.trades.length?Math.round(wins/data.trades.length*100)+'%':'0%';
+ document.getElementById('payoutView').textContent=data.payout+'%';
+ document.getElementById('payoutTrade').textContent=data.payout+'%';
+ document.getElementById('refundTrade').textContent=data.refund+'%';
+ document.getElementById('adminPayout').value=data.payout;
+ document.getElementById('adminRefund').value=data.refund;
+ document.getElementById('adminBalance').textContent=money(data.balance);
+ document.getElementById('adminTrades').textContent=data.trades.length;
+ document.getElementById('price').textContent=money(data.price);
+ document.getElementById('tradeHistory').innerHTML=data.trades.length?
+ [...data.trades].reverse().map(t=>
+ `<div class="item row"><span>${t.direction} | ${money(t.amount)} US30</span><b style="color:${t.result==='WIN'?'#35d6a0':'#ff657b'}">${t.result==='WIN'?'برد':'باخت'} | ${money(t.change)}</b></div>`
+ ).join(''):'هنوز معامله‌ای ثبت نشده است.';
+ document.getElementById('financeHistory').innerHTML=data.requests.length?
+ [...data.requests].reverse().map(r=>
+ `<div class="item">${r.type} | ${money(r.amount)} | ${r.status}</div>`
+ ).join(''):'درخواستی وجود ندارد.';
+ document.getElementById('adminRequests').innerHTML=data.requests.length?
+ [...data.requests].reverse().map(r=>
+ `<div class="item">
+ ${r.type} | ${money(r.amount)} | ${r.status}
+ ${r.status==='در انتظار'?`<button onclick="approve('${r.id}')">تأیید آزمایشی</button><button class="red" onclick="reject('${r.id}')">رد درخواست</button>`:''}
+ </div>`
+ ).join(''):'درخواستی وجود ندارد.';
+}
+function saveSettings(){
+ const p=Number(document.getElementById('adminPayout').value);
+ const r=Number(document.getElementById('adminRefund').value);
+ if(!Number.isFinite(p)||!Number.isFinite(r)||p<0||p>100||r<0||r>100){
+  alert('درصد باید بین صفر تا صد باشد.');return;
+ }
+ data.payout=p;data.refund=r;save();
+ alert('تنظیمات ذخیره شد.');
+}
+function startTrade(dir){
+ if(active)return;
+ const value=Number(document.getElementById('stake').value);
+ if(!Number.isFinite(value)||value<=0||value>data.balance){
+  alert('مبلغ ورود معتبر نیست یا موجودی کافی نیست.');return;
+ }
+ amount=value;
+ direction=dir;
+ data.balance-=amount;
+ startPrice=data.price;
+ active=true;
+ remaining=60;
+ document.getElementById('tradeMessage').textContent='معامله آزمایشی فعال شد.';
+ document.querySelectorAll('#trade button').forEach(b=>b.disabled=true);
+ save();
+ updateTimer();
+ timerInterval=setInterval(()=>{
+  remaining--;
+  // حرکت نمایشی قیمت؛ نه قیمت واقعی بازار
+  data.price+=(Math.random()-.5)*12;
+  updateTimer();
+  if(remaining<=0)finishTrade();
+ },1000);
+}
+function updateTimer(){
+ document.getElementById('timer').textContent=
+ '00:'+String(remaining).padStart(2,'0');
+}
+function finishTrade(){
+ clearInterval(timerInterval);
+ active=false;
+ const moved=data.price-startPrice;
+ const won=direction==='BUY'?moved>0:moved<0;
+ let returned=0,change=0;
+ if(won){
+  returned=amount*(1+data.payout/100);
+  change=amount*data.payout/100;
+ }else{
+  returned=amount*data.refund/100;
+  change=-(amount-returned);
+ }
+ data.balance+=returned;
+ data.trades.push({
+  direction,amount,result:won?'WIN':'LOSS',
+  change,priceStart:startPrice,priceEnd:data.price
+ });
+ document.getElementById('tradeMessage').textContent=
+ won?'نتیجه شبیه‌سازی: برد | سود '+money(change)+' US30':
+ 'نتیجه شبیه‌سازی: باخت | بازگشت '+money(returned)+' US30';
+ document.querySelectorAll('#trade button').forEach(b=>b.disabled=false);
+ save();
+}
+function deposit(){
+ const amount=Number(document.getElementById('depositAmount').value);
+ const tx=document.getElementById('txid').value.trim();
+ if(!Number.isFinite(amount)||amount<=0||!tx){alert('مبلغ و شناسه آزمایشی را وارد کنید.');return}
+ data.requests.push({id:crypto.randomUUID(),type:'شارژ آزمایشی',amount,tx,status:'در انتظار'});
+ save();alert('درخواست آزمایشی ثبت شد.');
+}
+function withdraw(){
+ const amount=Number(document.getElementById('withdrawAmount').value);
+ const address=document.getElementById('walletAddress').value.trim();
+ if(!Number.isFinite(amount)||amount<=0||amount>data.balance||!address){
+  alert('مبلغ یا آدرس معتبر نیست.');return;
+ }
+ data.balance-=amount;
+ data.requests.push({id:crypto.randomUUID(),type:'برداشت آزمایشی',amount,address,status:'در انتظار'});
+ save();alert('درخواست برداشت آزمایشی ثبت شد.');
+}
+function approve(id){
+ const r=data.requests.find(x=>x.id===id);
+ if(!r||r.status!=='در انتظار')return;
+ if(r.type==='شارژ آزمایشی')data.balance+=r.amount;
+ r.status='تأیید آزمایشی';
+ save();
+}
+function reject(id){
+ const r=data.requests.find(x=>x.id===id);
+ if(!r||r.status!=='در انتظار')return;
+ if(r.type==='برداشت آزمایشی')data.balance+=r.amount;
+ r.status='رد شده';
+ save();
+}
+function resetDemo(){
+ if(!confirm('تمام اطلاعات آزمایشی پاک شود؟'))return;
+ clearInterval(timerInterval);
+ data=structuredClone(defaults);
+ active=false;
+ document.querySelectorAll('#trade button').forEach(b=>b.disabled=false);
+ document.getElementById('timer').textContent='01:00';
+ document.getElementById('tradeMessage').textContent='برای شروع یک معامله انتخاب کنید.';
+ save();
+}
+render();
+</script>
+</body>
+</html>
